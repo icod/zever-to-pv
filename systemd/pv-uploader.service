@@ -1,0 +1,14 @@
+[Unit]
+Description=ZeverSolar gegevens naar PVOutput uploaden
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=PI-GEBRUIKER
+ExecStart=/usr/bin/python3 -B /home/PI-GEBRUIKER/pv-uploader/pv_uploader.py
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
