@@ -56,8 +56,6 @@ def load_config(path: Path = CONFIG_PATH) -> tuple[str, str, list[str]]:
 
     if not api_key or not system_id:
         raise ValueError("pvoutput.api_key en pvoutput.system_id mogen niet leeg zijn")
-    if len(inverter_ips) < 2:
-        raise ValueError("Vul minstens twee inverter-IP-adressen in")
 
     for address in inverter_ips:
         try:
@@ -193,7 +191,8 @@ def run() -> int:
         return 1
 
     LOGGER.info(
-        "Gecombineerde status geüpload: %d Wh, %d W",
+        "Gecombineerde status geüpload (%d omvormers): %d Wh, %d W",
+        len(readings),
         total_energy_wh,
         total_power_w,
     )
